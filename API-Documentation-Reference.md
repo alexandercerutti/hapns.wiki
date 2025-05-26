@@ -105,8 +105,8 @@ const notification = AlertNotification("com.x.y.myapp", {
 	expiration: 
 	payload: {
 		alert: {
-			title-loc-key: "ALERT_TITLE",
-			title-loc-args: ['Hello', 'hapns']
+			"title-loc-key": "ALERT_TITLE",
+			"title-loc-args": ['Hello', 'hapns']
 		}
 	},
 	appData: {
