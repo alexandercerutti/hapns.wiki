@@ -41,11 +41,18 @@ interface NotificationData<NotificationPayload extends object, AppPayload extend
 
 | Field Name   | Description |
 | ------------ | ------------------------ |
-| `expiration` | `apns-expiration` header |
+| `expiration` | `apns-expiration` header, as timestamp |
 | `collapseID` | `apns-collapse-id` header |
 | `priority`   | `apns-priority` header. Some notifications push types constraint this to a subset of values. | 
 | `payload`    | Content of the request body that will be set inside `aps` object |
 | `appData`    | Content of the request body that will be set along with `aps` object |
+
+All the notifications can be imported from the namespace `hapns/notifications/*`:
+
+```ts
+import { VoipNotification } from "hapns/notifications/VoipNotification";
+```
+___
 
 
 ### `AlertNotification`
@@ -60,4 +67,50 @@ function AlertNotification(
 | Name     | Value  |
 |----------|---------------------------------------------|
 | `topic`  | Application or Pass (Apple Wallet) BundleID |
-| `data`   | 
+| `data`   | `NotificationData` |
+
+`NotificationData["payload"]` for this notification is an object that contains **the fields that applies to this kind of notification** (refer to [Payload key Reference](https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification#Payload-key-reference)). All the keys are optional.
+
+| Key                   | Optional      |
+|-----------------------|:-------------:|
+| `alert`		| Yes		|
+| `badge`		| Yes		|
+| `sound`		| Yes		|
+| `threadId`		| Yes		|
+| `category`		| Yes		|
+| `mutableContent`	| Yes		|
+| `targetContentId`	| Yes		|
+| `interruptionLevel`	| Yes		|
+| `relevanceScore`	| Yes		|
+| `filterCriteria`	| Yes		|
+
+> [!NOTE]
+> **Typescript only**
+>
+> This function applies some constraints: `alert` can be either an empty object (`{}`), a `string` or an `object`.
+> When it is an `{}`, `badge` and `sound` will not be allowed and an error will be returned.
+> Empty object is allowed in Apple Wallet notification, where a local notification is generated after the update.
+
+> [!NOTE]
+> **Typescript only**
+>
+> This function applies some constraints: `alert` object can contain several kind of data. However, localization keys are mutually exclusive with the "steady" opposite. E.g. using `title` AND `title-loc-key` will return an error. Same is valid for `body` and `subtitle`.
+
+**Example**:
+
+```js
+import { AlertNotification } from "hapns/notifications/AlertNotification";
+
+const notification = AlertNotification("com.x.y.myapp", {
+	expiration: 
+	payload: {
+		alert: {
+			title-loc-key: "ALERT_TITLE",
+			title-loc-args: ['Hello', 'hapns']
+		}
+	},
+	appData: {
+		myCustomData: 5
+	}   
+});
+```
