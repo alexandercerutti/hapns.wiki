@@ -9,25 +9,25 @@ The flow of sending a notification is pretty easy:
 ## Chosing the kind of notification
 
 This package exposes one function per _PushType_. Each function has a signature and not all the functions accept the same payload.
-The payload depends on some constraints defined in the Apple Documentation.
+The payload depends on some constraints defined in the Apple Documentation. The idea is that this package automatically abstracts the mandatory or suggested matters by Apple, by letting developers to focus on the integration of notification rather than on implementation.
 
 > [!NOTE]
 > **Typescript only**
 >
-> All the notifications modules have a `NotificationCustomData` interface exposed, that can help ensuring the correctness of the
+> Some notifications modules have a `NotificationCustomAppData` interface exposed, that can help ensuring the correctness of the
 > payload being sent to the notification. This is called [Module Augmentation](https://www.typescriptlang.org/docs/handbook/declaration-merging.html#module-augmentation).
 >
 > Example:
 > 
 > ```ts
 > declare module "hapns/notifications/AlertNotification" {
->   export interface NotificationCustomData {
+>   export interface NotificationCustomAppData {
 >       myCustomField: number
 >   }
 > }
 
 All the notifications objects accept some data that will have to respect this structure (changed, for readability).
-Some notifications object 
+Some notifications objects will not accept all of them, so providing them will make them getting, therefore, ignored.
 
 ```ts
 interface NotificationData<NotificationPayload extends object, AppPayload extends object, Priority extends 1 | 5 | 10 = 1 | 5 | 10> {
@@ -44,8 +44,8 @@ interface NotificationData<NotificationPayload extends object, AppPayload extend
 | `expiration` | `apns-expiration` header, as timestamp |
 | `collapseID` | `apns-collapse-id` header |
 | `priority`   | `apns-priority` header. Some notifications push types constraint this to a subset of values. | 
-| `payload`    | Content of the request body that will be set inside `aps` object |
-| `appData`    | Content of the request body that will be set along with `aps` object |
+| `payload`    | Content of the request body that will be set inside `aps` object, if the notification supports `aps`, otherwise other |
+| `appData`    | Content of the request body that will be set along with `aps` object, if the notification support custom application data. |
 
 All the notifications can be imported from the namespace `hapns/notifications/*`:
 
@@ -59,7 +59,7 @@ ___
 
 ```ts
 function AlertNotification(
-	topic: string,
+	appBundleId: string,
 	data: NotificationData,
 ): Notification<AlertNotificationBody>; 
 ```
@@ -69,7 +69,7 @@ function AlertNotification(
 | `topic`  | Application or Pass (Apple Wallet) BundleID |
 | `data`   | `NotificationData` |
 
-`NotificationData["payload"]` for this notification is an object that contains **the fields that applies to this kind of notification** (refer to [Payload key Reference](https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification#Payload-key-reference)). All the keys are optional.
+Payload in data for this notification, is an object that contains **the fields that applies to this kind of notification** (refer to [Payload key Reference](https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification#Payload-key-reference)). All the keys are optional.
 
 | Key                   | Optional      |
 |-----------------------|:-------------:|
@@ -94,7 +94,7 @@ function AlertNotification(
 > [!NOTE]
 > **Typescript only**
 >
-> This function applies some constraints: `alert` object can contain several kind of data. However, localization keys are mutually exclusive with the "steady" opposite. E.g. using `title` AND `title-loc-key` will return an error. Same is valid for `body` and `subtitle`.
+> This function applies some constraints: `alert` object can contain several kind of data. However, localization keys are mutually exclusive with the "steady" opposite. E.g. using `title` AND `title-loc-key` will return an error. Same is valid for `body` (with `loc-key`) and `subtitle` (`subtitle-loc-key`).
 
 **Example**:
 
@@ -102,7 +102,7 @@ function AlertNotification(
 import { AlertNotification } from "hapns/notifications/AlertNotification";
 
 const notification = AlertNotification("com.x.y.myapp", {
-	expiration: 
+	priority: 10,
 	payload: {
 		alert: {
 			"title-loc-key": "ALERT_TITLE",
@@ -114,3 +114,40 @@ const notification = AlertNotification("com.x.y.myapp", {
 	}   
 });
 ```
+
+---
+
+### `BackgroundNotification`
+
+```ts
+function BackgroundNotification(
+	appBundleId: string,
+	data: NotificationData,
+): Notification<AlertNotificationBody>; 
+```
+
+| Name     | Value  |
+|----------|---------------------------------------------|
+| `topic`  | Application or Pass (Apple Wallet) BundleID |
+| `data`   | `NotificationData` |
+
+Passing a `payload` in `data` is forbidden and will be ignored if provided.
+This because background notifications can have exclusively the key `content-available`, which is already provided by this function.
+
+Only `appData` can be provided.
+
+`priority` is ignored, as automatically and forcefully set to 5, as per Apple requirements.
+
+**Example**:
+
+```js
+import { BackgroundNotification } from "hapns/notifications/BackgroundNotification";
+
+const notification = BackgroundNotification("com.x.y.myapp", {
+	appData: {
+		myCustomData: 5
+	}   
+});
+```
+
+---
