@@ -11,6 +11,23 @@ The flow of sending a notification is pretty easy:
 This package exposes one function per _PushType_. Each function has a signature and not all the functions accept the same payload.
 The payload depends on some constraints defined in the Apple Documentation. The idea is that this package automatically abstracts the mandatory or suggested matters by Apple, by letting developers to focus on the integration of notification rather than on implementation.
 
+- `AlertNotification`
+- `BackgroundNotification`
+- `ComplicationNotification`
+- `ControlsNotification`
+- `FileProviderNotification`
+- `LiveActivityNotification`
+- `LocationNotification`
+- `MDMNotification`
+- `PushToTalkNotification`
+- `VoipNotification`
+
+All the notifications can be imported from the namespace `hapns/notifications/*`:
+
+```ts
+import { VoipNotification } from "hapns/notifications/VoipNotification";
+```
+
 > [!NOTE]
 > **Typescript only**
 >
@@ -47,11 +64,6 @@ interface NotificationData<NotificationPayload extends object, AppPayload extend
 | `payload`    | Content of the request body that will be set inside `aps` object, if the notification supports `aps`, otherwise other |
 | `appData`    | Content of the request body that will be set along with `aps` object, if the notification support custom application data. |
 
-All the notifications can be imported from the namespace `hapns/notifications/*`:
-
-```ts
-import { VoipNotification } from "hapns/notifications/VoipNotification";
-```
 ___
 
 
