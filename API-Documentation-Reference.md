@@ -11,16 +11,16 @@ The flow of sending a notification is pretty easy:
 This package exposes one function per _PushType_. Each function has a signature and not all the functions accept the same payload.
 The payload depends on some constraints defined in the Apple Documentation. The idea is that this package automatically abstracts the mandatory or suggested matters by Apple, by letting developers to focus on the integration of notification rather than on implementation.
 
-- `AlertNotification`
-- `BackgroundNotification`
-- `ComplicationNotification`
-- `ControlsNotification`
-- `FileProviderNotification`
-- `LiveActivityNotification`
-- `LocationNotification`
-- `MDMNotification`
-- `PushToTalkNotification`
-- `VoipNotification`
+- [`AlertNotification`](#alertnotification)
+- [`BackgroundNotification`](#backgroundnotification)
+- [`ComplicationNotification`](#complicationnotification)
+- [`ControlsNotification`](#controlsnotification)
+- [`FileProviderNotification`](#fileProvidernotification)
+- [`LiveActivityNotification`](#liveactivitynotification)
+- [`LocationNotification`](#locationnotification)
+- [`MDMNotification`](#mdmnotification)
+- [`PushToTalkNotification`](#pushtotalknotification)
+- [`VoipNotification`](#voipnotification)
 
 All the notifications can be imported from the namespace `hapns/notifications/*`:
 
