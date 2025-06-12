@@ -266,7 +266,7 @@ Chose one based on your needs.
 > Notifications own an association of the connectors with which they are compatible. If such constraint is not respected, an error will be fired while sending the notification.
 
 Each `Connector` has its own parameters. This allows developers to import only dedicated things.
-The chosen connector will have to be passes to the broadcasting functions (see [Managing Broadcast channels](#managing-broadcast-channels) and to the `.send()` (see [Sending the notification](#sending-the-notification)) function.
+The chosen connector will have to be passes to the broadcasting functions (see [Managing Broadcast channels](#managing-broadcast-channels)) and to the `.send()` (see [Sending the notification](#sending-the-notification)) function in order to allow them to perform the HTTP requests.
 
 ### TokenConnector
 
@@ -276,11 +276,11 @@ export function TokenConnector(details: TokenConnectorData): ConnectorProtocol;
 
 Where `TokenConnectorData` is an object containing the following contents:
 
-| Name     | Description  | Mandatory | 
-|----------|---------------------------------------------|----|
-| `key`  | PKCS 8 file content to be read and used as the private key. | YES |
-| `keyId`   | A 10-character string Key ID provided by Apple. | YES |
-| `teamIdentifier` | The team ID of the Apple Developer Account. | YES |
+| Name     | Type | Description  | Mandatory | 
+|----------|------|--------------|-----------|
+| `key`  | `Uint8Array` | PKCS 8 file content to be read and used as the private key. | YES |
+| `keyId`   | `string` | A 10-character string Key ID provided by Apple. | YES |
+| `teamIdentifier` | `string`  | The team ID of the Apple Developer Account. | YES |
 
 The token connector handles JWT token creation, caching, regeneration after 58 minutes and the HTTP request performing.
 
@@ -300,11 +300,32 @@ const connector = TokenConnector({
 
 ### CertificateConnector
 
-```js
-/**
- * @TODO
- */
+```ts
+function CertificateConnector(details: CertificateConnectorData): ConnectorProtocol;
 ```
+
+Where `CertificateConnectorData` is an object containing these properties:
+
+| Name     | Type | Description  | Mandatory | 
+|----------|------|--------------|-----------|
+| `cert`  | `Uint8Array` | Certificate file buffer to be read sent when establishing an HTTP/2 connection to APNs. When sending notifications for Apple Wallet, this should be the certificate used to sign the pass itself. | YES |
+| `key`   | `Uint8Array` | The private key file buffer for the certificate. When sending notifications for Apple Wallet, this should be the private key used to sign the pass itself. | YES |
+| `passphrase` | `string` | The passphrase for the private key. If omitted and the key is encrypted, error `ERR_OSSL_BAD_DECRYPT` might get thrown. | NO |
+
+The certificate connector handles sending the HTTP Request by attaching `cert` and `key` to the request.
+
+**Example**:
+
+```ts
+import { CertificateConnector } from "hapns/connectors/certificate";
+
+const connector = CertificateConnector({
+	cert: new Uint8Array(fs.readFileSync("...")),
+	key: new Uint8Array(fs.readFileSync("...")),
+	passphrase: "123456",
+});
+```
+
 
 ---
 
