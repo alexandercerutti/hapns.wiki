@@ -269,9 +269,23 @@ Each `Connector` has its own parameters. This allows developers to import only d
 
 ### TokenConnector
 
+```js
+/**
+ * @TODO
+ */
+```
+
 ---
 
 ### CertificateConnector
+
+```js
+/**
+ * @TODO
+ */
+```
+
+---
 
 ## Select the correct target
 
