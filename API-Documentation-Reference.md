@@ -266,13 +266,34 @@ Chose one based on your needs.
 > Notifications own an association of the connectors with which they are compatible. If such constraint is not respected, an error will be fired while sending the notification.
 
 Each `Connector` has its own parameters. This allows developers to import only dedicated things.
+The chosen connector will have to be passes to the broadcasting functions (see [Managing Broadcast channels](#managing-broadcast-channels) and to the `.send()` (see [Sending the notification](#sending-the-notification)) function.
 
 ### TokenConnector
 
+```ts
+export function TokenConnector(details: TokenConnectorData): ConnectorProtocol;
+```
+
+Where `TokenConnectorData` is an object containing the following contents:
+
+| Name     | Description  | Mandatory | 
+|----------|---------------------------------------------|----|
+| `key`  | PKCS 8 file content to be read and used as the private key. | YES |
+| `keyId`   | A 10-character string Key ID provided by Apple. | YES |
+| `teamIdentifier` | The team ID of the Apple Developer Account. | YES |
+
+The token connector handles JWT token creation, caching, regeneration after 58 minutes and the HTTP request performing.
+
+**Example**:
+
 ```js
-/**
- * @TODO
- */
+import { TokenConnector } from "hapns/connectors/token";
+
+const connector = TokenConnector({
+	key: new Uint8Array(fs.readFileSync(TOKEN_KEY_PATH)),
+	keyId: KEY_ID,
+	teamIdentifier: TEAM_ID,
+});
 ```
 
 ---
