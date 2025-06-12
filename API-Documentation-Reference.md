@@ -167,41 +167,89 @@ ___
 
 ### `ComplicationNotification`
 
+```js
+/**
+ * @TODO
+ */
+```
 ___
 
 
 ### `ControlsNotification`
+
+```js
+/**
+ * @TODO
+ */
+```
 
 ___
 
 
 ### `FileProviderNotification`
 
+```js
+/**
+ * @TODO
+ */
+```
+
 ___
 
 
 ### `LiveActivityNotification`
+
+```js
+/**
+ * @TODO
+ */
+```
 
 ___
 
 
 ### `LocationNotification`
 
+```js
+/**
+ * @TODO
+ */
+```
+
 ___
 
 
 ### `MDMNotification`
+
+```js
+/**
+ * @TODO
+ */
+```
 
 ___
 
 
 ### `PushToTalkNotification`
 
+```js
+/**
+ * @TODO
+ */
+```
+
 ___
 
 
 ### `VoipNotification`
 
+```js
+/**
+ * @TODO
+ */
+```
+
+---
 
 ## Deciding the Connector
 
@@ -229,22 +277,78 @@ Each `Connector` has its own parameters. This allows developers to import only d
 
 ### `Device`
 
+```js
+/**
+ * @TODO
+ */
+```
+
 ---
 
 ### `BroadcastChannel`
 
+```js
+/**
+ * @TODO
+ */
+```
+
+---
 
 ## Sending the notification
 
+```js
+/**
+ * @TODO
+ */
+```
+
 ### `.send()`
 
+```js
+/**
+ * @TODO
+ */
+```
+
+---
 
 ## Managing Broadcast channels
 
+```js
+/**
+ * @TODO
+ */
+```
+
 ### `createBroadcastChannel`
+
+```js
+/**
+ * @TODO
+ */
+```
 
 ### `readChannel`
 
+```js
+/**
+ * @TODO
+ */
+```
+
 ### `deleteChannel`
 
+```js
+/**
+ * @TODO
+ */
+```
+
 ### `readAllChannels`
+
+```js
+/**
+ * @TODO
+ */
+```
