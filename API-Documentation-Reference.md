@@ -162,4 +162,89 @@ const notification = BackgroundNotification("com.x.y.myapp", {
 });
 ```
 
+___
+
+
+### `ComplicationNotification`
+
+___
+
+
+### `ControlsNotification`
+
+___
+
+
+### `FileProviderNotification`
+
+___
+
+
+### `LiveActivityNotification`
+
+___
+
+
+### `LocationNotification`
+
+___
+
+
+### `MDMNotification`
+
+___
+
+
+### `PushToTalkNotification`
+
+___
+
+
+### `VoipNotification`
+
+
+## Deciding the Connector
+
+A connect is the core component that handles the network communication. This package exposes two `Connectors` to support both the way supported by Apple: a `TokenConnector` and a `CertificateConnector`. Both are accessible through these namespace:
+
+```ts
+import { TokenConnector } from "hapns/connectors/token";
+import { CertificateConnector } from "hapns/connectors/certificate";
+```
+
+Chose one based on your needs.
+
+> [!WARNING]
+> Notifications own an association of the connectors with which they are compatible. If such constraint is not respected, an error will be fired while sending the notification.
+
+Each `Connector` has its own parameters. This allows developers to import only dedicated things.
+
+### TokenConnector
+
 ---
+
+### CertificateConnector
+
+## Select the correct target
+
+### `Device`
+
+---
+
+### `BroadcastChannel`
+
+
+## Sending the notification
+
+### `.send()`
+
+
+## Managing Broadcast channels
+
+### `createBroadcastChannel`
+
+### `readChannel`
+
+### `deleteChannel`
+
+### `readAllChannels`
