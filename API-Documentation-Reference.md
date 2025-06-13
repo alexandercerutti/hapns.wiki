@@ -266,7 +266,7 @@ Chose one based on your needs.
 > Notifications own an association of the connectors they are compatible with. If such constraint is not respected, an error will be fired while sending the notification.
 
 Each `Connector` has its own parameters. This allows developers to import only dedicated things.
-The chosen connector will have to be passes to the broadcasting functions (see [Managing Broadcast channels](#managing-broadcast-channels)) and to the `.send()` (see [Sending the notification](#sending-the-notification)) function in order to allow them to perform the HTTP requests.
+The chosen connector will have to be passes to the broadcasting functions (see [Managing Broadcast channels](#managing-broadcast-channels)) and to the `send()` (see [Sending the notification](#sending-the-notification)) function in order to allow them to perform the HTTP requests.
 
 ### TokenConnector
 
@@ -365,19 +365,20 @@ It accepts the details that identify a channel, so `channelId` and `bundleId` fo
 
 ## Sending the notification
 
-```js
-/**
- * @TODO
- */
+Sending the notification is fairly easy, if you found easy the rest of the steps. The package exports one method, where everything was discussed until now, flows together: `send()`. Using send with a connector, a notification, a target (so, answers the questions: "How", "what" and "who to?"), you'll be able to deliver a notification to clients.
+
+### `send()`
+
+```ts
+function send(connector: ConnectorProtocol, notification: Notification<object>, target: NotificationTarget, useSandbox?: boolean): Promise<DeliveryResult>;
 ```
 
-### `.send()`
+This function returns a Promise with the details of the notification delivery, so:
 
-```js
-/**
- * @TODO
- */
-```
+| Name | Type | Description |
+|------|------|-------------|
+| apnsId | `string` | The notification id. If this was provided when building the notification
+| apnsUniqueId | string | undefined;
 
 ---
 
