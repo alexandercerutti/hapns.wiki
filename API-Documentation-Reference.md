@@ -263,7 +263,7 @@ import { CertificateConnector } from "hapns/connectors/certificate";
 Chose one based on your needs.
 
 > [!WARNING]
-> Notifications own an association of the connectors with which they are compatible. If such constraint is not respected, an error will be fired while sending the notification.
+> Notifications own an association of the connectors they are compatible with. If such constraint is not respected, an error will be fired while sending the notification.
 
 Each `Connector` has its own parameters. This allows developers to import only dedicated things.
 The chosen connector will have to be passes to the broadcasting functions (see [Managing Broadcast channels](#managing-broadcast-channels)) and to the `.send()` (see [Sending the notification](#sending-the-notification)) function in order to allow them to perform the HTTP requests.
@@ -331,23 +331,35 @@ const connector = CertificateConnector({
 
 ## Select the correct target
 
+The targets are the notification receivers. You can create a target based on the notification you want to deliver. If you are going to deliver a notification to a device, `Device` will have to be used. `BroadcastChannel`, as the name says, represents a channel against which LiveActivity notifications can be delivered.
+
+They are accessible from the following namespaces:
+
+```ts
+import { Device } from "hapns/targets/device";
+import { BroadcastChannel } from "hapns/targets/broadcastchannel";
+```
+
 ### `Device`
 
-```js
-/**
- * @TODO
- */
+```ts
+export function Device(deviceToken: string): NotificationTarget;
 ```
+
+It accepts the `deviceToken` the notifications should get delivered to, as parameter.
 
 ---
 
 ### `BroadcastChannel`
 
-```js
-/**
- * @TODO
- */
+```ts
+function BroadcastChannel(channelId: string, bundleId: string): BroadcastChannel;
 ```
+
+It accepts the details that identify a channel, so `channelId` and `bundleId` for your application.
+
+> [!NOTE]
+> You will likely won't need to use `BroadcastChannel` function directly: creating a broadcast channel through [`createBroadcastChannel`](#createbroadcastchannel), will return one directly. [`readAllChannels`](#readallchannels) will return as well an array of channels. You can use these two to [deliver a notification](#sending-the-notification), to [delete a channel](#deletechannel) or [to retrieve its details](#readchannel).
 
 ---
 
