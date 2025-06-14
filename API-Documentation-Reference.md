@@ -405,7 +405,7 @@ The settings are an object with the following properties:
 | Name | Type | Description | Mandatory | 
 |------|------|-------------|----------|
 | `bundleId` | `string` | Bundle ID associated with the channel | YES |
-| `messageStoragePolicy` | `0 | 1` (number) | How long the message should be kept by APN | NO |
+| `messageStoragePolicy` | `0 \| 1` (number) | How long the message should be kept by APN | NO |
 | `apnsRequestId` | `string` | Request Id to be sent with the request | NO |
 
 A `BroadcastChannel` target object will be returned on completion, containing the `bundleId` you provided and the `channelId`.
