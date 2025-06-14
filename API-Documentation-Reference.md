@@ -377,26 +377,40 @@ This function returns a Promise with the details of the notification delivery, s
 
 | Name | Type | Description |
 |------|------|-------------|
-| apnsId | `string` | The notification id. If this was provided when building the notification
-| apnsUniqueId | string | undefined;
+| apnsId | `string` | The notification id. Right now it is not possible to provide it manually. It will be in the future. |
+| apnsUniqueId | `string` | Development (Sandbox) environment identifier that can help checking what happened to a notification in the Push Notification Console |
 
 ---
 
 ## Managing Broadcast channels
 
-```js
-/**
- * @TODO
- */
+You can manage the channels remotely by following the [dedicate documentation page @ Apple Developer](https://developer.apple.com/documentation/usernotifications/sending-channel-management-requests-to-apns) and the following functions.
+
+All the functions can be exported through the following namespace:
+
+```ts
+import { createBroadcastChannel } from "hapns/channels/broadcast";
 ```
 
 ### `createBroadcastChannel`
 
-```js
-/**
- * @TODO
- */
+```ts
+async function createBroadcastChannel(connector: ConnectorProtocol, settings: BroadcastChannelSettings, useSandbox: boolean = false): Promise<BroadcastChannel>;
 ```
+
+Provide a [connector](#deciding-the-connector) and some settings. Provide optionally the `useSandbox` flag to go on production or use the sandbox environment.
+
+The settings are an object with the following properties:
+
+| Name | Type | Description | Mandatory | 
+|------|------|-------------|----------|
+| `bundleId` | `string` | Bundle ID associated with the channel | YES |
+| `messageStoragePolicy` | `0 | 1` (number) | How long the message should be kept by APN | NO |
+| `apnsRequestId` | `string` | Request Id to be sent with the request | NO |
+
+A `BroadcastChannel` target object will be returned on completion, containing the `bundleId` you provided and the `channelId`.
+
+You can use the whole object as a target for notifications and with the other broadcasting methods.
 
 ### `readChannel`
 
