@@ -370,8 +370,15 @@ Sending the notification is fairly easy, if you found easy the rest of the steps
 ### `send()`
 
 ```ts
-function send(connector: ConnectorProtocol, notification: Notification<object>, target: NotificationTarget, useSandbox?: boolean): Promise<DeliveryResult>;
+function send(connector: ConnectorProtocol, notification: Notification<object>, target: NotificationTarget, settings?: SendingOptions): Promise<DeliveryResult>;
 ```
+
+This functions accepts a `connector`, a `notification`, a `target` and a fourth optional `SendingOptions` object, which contains the following (all optional) properties:
+
+| Name | Type | Description |
+|------|------|-------------|
+| `useSandbox` | `boolean` | Set to true to optin with the usage of sandbox (development environment) for APNs |
+| `apnsId` | string | Provide a custom `apns-id` that will be returned with the response |
 
 This function returns a Promise with the details of the notification delivery, so:
 
