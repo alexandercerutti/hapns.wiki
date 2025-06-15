@@ -199,6 +199,20 @@ ___
 
 ### `LiveActivityNotification`
 
+```ts
+function LiveActivityNotification(appBundleId: string, data: NotificationData): NotificationObject
+```
+
+This function accepts the `appBundleId` and some data as payload. `NotificationData` accepts a both a `payload` and some `appData` along with the classic headers parameters. Refer to [Chosing the kind of notification](#chosing-the-kind-of-notifications) to see the accepted fields.
+
+`payload` key is splitted by the `event` key: in fact, you can specify `start`, `update` or `end` and send different parameters. When using plain Javascript, provided parameters not belonging to the right `event`, will get ignored.
+
+#### Event: `start`
+
+#### Event: `update`
+
+#### Event: `end`
+
 ```js
 /**
  * @TODO
