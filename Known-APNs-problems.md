@@ -7,3 +7,5 @@ Apparently, on APNs side there's a token-authentication caching mechanism for wh
 It is not exactly known what is the amount of time for which each connection remains associated with the same `teamIdentifier`, but "sharding" the connection is a good thing.
 
 What about `hapns`? `hapns` is immune to this mechanism. In fact, in order to send a notification, you need to have to use a connector for each request. Each connector is associated with a set of `keyId`, `key` and `teamIdentifier` and owns the pool of connections and the JWT token for that connection.
+
+More details can be found here: https://stackoverflow.com/questions/42549421/ios-sending-push-with-apns-auth-key-suddenly-403-forbidden-reasoninvalid
