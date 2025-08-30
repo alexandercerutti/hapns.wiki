@@ -21,6 +21,7 @@ The payload depends on some constraints defined in the Apple Documentation. The 
 - [`MDMNotification`](#mdmnotification)
 - [`PushToTalkNotification`](#pushtotalknotification)
 - [`VoipNotification`](#voipnotification)
+- [`WidgetNotification`](#widgetnotification)
 
 All the notifications can be imported from the namespace `hapns/notifications/*`:
 
