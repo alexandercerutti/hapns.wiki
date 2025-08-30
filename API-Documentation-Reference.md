@@ -70,10 +70,7 @@ ___
 ### `AlertNotification`
 
 ```ts
-function AlertNotification(
-	appBundleId: string,
-	data: NotificationData,
-): Notification<AlertNotificationBody>; 
+function AlertNotification(appBundleId: string, data: NotificationData): Notification<AlertNotificationBody>; 
 ```
 
 | Name     | Value  |
@@ -132,10 +129,7 @@ const notification = AlertNotification("com.x.y.myapp", {
 ### `BackgroundNotification`
 
 ```ts
-function BackgroundNotification(
-	appBundleId: string,
-	data: NotificationData,
-): Notification<AlertNotificationBody>; 
+function BackgroundNotification(appBundleId: string, data: NotificationData): Notification<AlertNotificationBody>;
 ```
 
 | Name     | Value  |
@@ -167,6 +161,10 @@ ___
 
 ### `ComplicationNotification`
 
+```ts
+function ComplicationNotification(appBundleId: string, data: NotificationData): Notification;
+```
+
 ```js
 /**
  * @TODO
@@ -176,6 +174,10 @@ ___
 
 
 ### `ControlsNotification`
+
+```ts
+function ControlsNotification(appBundleId: string, data: NotificationData): Notification;
+```
 
 ```js
 /**
@@ -187,6 +189,10 @@ ___
 
 
 ### `FileProviderNotification`
+
+```ts
+function FileProviderNotification(appBundleId: string, data: NotificationData): Notification;
+```
 
 ```js
 /**
@@ -200,7 +206,7 @@ ___
 ### `LiveActivityNotification`
 
 ```ts
-function LiveActivityNotification(appBundleId: string, data: NotificationData): NotificationObject
+function LiveActivityNotification(appBundleId: string, data: NotificationData): Notification;
 ```
 
 This function accepts the `appBundleId` and some data as payload. `NotificationData` accepts a both a `payload` and some `appData` along with the classic headers parameters. Refer to [Chosing the kind of notification](#chosing-the-kind-of-notifications) to see the accepted fields.
@@ -224,6 +230,10 @@ ___
 
 ### `LocationNotification`
 
+```ts
+function LocationNotification(appBundleId: string, data: NotificationData): Notification;
+```
+
 ```js
 /**
  * @TODO
@@ -234,6 +244,10 @@ ___
 
 
 ### `MDMNotification`
+
+```ts
+function MDMNotification(mdmUid: string, data: NotificationData): Notification;
+```
 
 ```js
 /**
@@ -246,6 +260,10 @@ ___
 
 ### `PushToTalkNotification`
 
+```ts
+function PushToTalkNotification(appBundleId: string, data: NotificationData): Notification;
+```
+
 ```js
 /**
  * @TODO
@@ -256,6 +274,24 @@ ___
 
 
 ### `VoipNotification`
+
+```ts
+function VoipNotification(appBundleId: string, data: NotificationData): Notification;
+```
+
+```js
+/**
+ * @TODO
+ */
+```
+
+---
+
+### `WidgetNotification`
+
+```ts
+function WidgetNotification(appBundleId: string, data: NotificationData): Notification;
+```
 
 ```js
 /**
