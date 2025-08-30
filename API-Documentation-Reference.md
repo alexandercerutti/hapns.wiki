@@ -267,7 +267,7 @@ ___
 
 ## Deciding the Connector
 
-A connect is the core component that handles the network communication. This package exposes two `Connectors` to support both the way supported by Apple: a `TokenConnector` and a `CertificateConnector`. Both are accessible through these namespace:
+A connector is the core component that handles the network communication. This package exposes two `Connectors` to support both the way supported by Apple: a `TokenConnector` and a `CertificateConnector`. Both are accessible through these namespace:
 
 ```ts
 import { TokenConnector } from "hapns/connectors/token";
