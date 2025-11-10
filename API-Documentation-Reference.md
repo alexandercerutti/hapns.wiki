@@ -418,6 +418,12 @@ It accepts the details that identify a channel, so `channelId` and `bundleId` fo
 
 Sending the notification is fairly easy, if you found easy the rest of the steps. The package exports one method, where everything was discussed until now, flows together: `send()`. Using send with a connector, a notification, a target (so, answers the questions: "How", "what" and "who to?"), you'll be able to deliver a notification to clients.
 
+It is accessible through the following namespace:
+
+```ts
+import { send } from "hapns/send";
+```
+
 ### `send()`
 
 ```ts
