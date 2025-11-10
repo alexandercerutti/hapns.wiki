@@ -441,7 +441,7 @@ This function returns a Promise with the details of the notification delivery, s
 
 | Name | Type | Description |
 |------|------|-------------|
-| apnsId | `string` | The notification id. Right now it is not possible to provide it manually. It will be in the future. |
+| apnsId | `string` | The provided or generated notification id |
 | apnsUniqueId | `string` | Development (Sandbox) environment identifier that can help checking what happened to a notification in the Push Notification Console |
 
 ---
