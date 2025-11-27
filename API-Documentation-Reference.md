@@ -2,7 +2,7 @@ The flow of sending a notification is pretty easy:
 
 - Decide which kind of notification you want to send;
 - Decide which kind of `Connector` you want to use (`token` or `certificates`), based on your will or Apple requirements for the kind of notification (refer to [Know when to use push types @ Apple Developer](https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns#Know-when-to-use-push-types))
-- Device which target you want to use (`Device` or `BroadcastChannel`)
+- Decide which target you want to use (`Device` or `BroadcastChannel`)
 - Send it :shipit:
 - (opt) Analyze the outcome and check receiving
 
