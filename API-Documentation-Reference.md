@@ -317,7 +317,7 @@ Chose one based on your needs.
 > Notifications own an association of the connectors they are compatible with. If such constraint is not respected, an error will be fired while sending the notification.
 
 Each `Connector` has its own parameters. This allows developers to import only dedicated things.
-The chosen connector will have to be passes to the broadcasting functions (see [Managing Broadcast channels](#managing-broadcast-channels)) and to the `send()` (see [Sending the notification](#sending-the-notification)) function in order to allow them to perform the HTTP requests.
+Provide the chosen connector to the broadcasting functions (see [Managing Broadcast channels](#managing-broadcast-channels)) and to the `send()` (see [Sending the notification](#sending-the-notification)) function in order to allow them perform HTTP requests.
 
 ### TokenConnector
 
